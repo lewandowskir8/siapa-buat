@@ -1,46 +1,453 @@
 {
-  "id":"001","title":"Janji Gelap","date":"17 November 1994","place":"Pekan Seri Bayang",
-  "brief":"Dato’ Razman, a businessman preparing a political announcement, has vanished. His car was found near the old rubber plantation. The town is whispering about a spiritual adviser and an impossible promise. Find Razman and establish who is responsible. Trust the records, not the rumours.",
-  "locations":[
-    {"id":"police","name":"Balai Polis","at":[-30,-10],"width":13,"depth":10,"facing":1,"style":"police","description":"The local police station. Your investigation begins here; submit the final report at the duty desk."},
-    {"id":"shops","name":"Kedai Lam Chin","at":[-13,-10],"width":12,"depth":10,"facing":1,"style":"shop","description":"Old shophouses and the town’s telephone counter."},
-    {"id":"mamak","name":"Restoran Bintang","at":[3,-10],"width":12,"depth":10,"facing":1,"style":"mamak","description":"The late-night restaurant. The owner keeps handwritten receipts."},
-    {"id":"hall","name":"Dewan Seri Bayang","at":[20,-10],"width":14,"depth":11,"facing":1,"style":"hall","description":"Community hall and political meeting venue."},
-    {"id":"bungalow","name":"Banglo Melur","at":[35,-26],"width":14,"depth":12,"facing":1,"style":"bungalow","description":"Salmah’s isolated home and consultation room."},
-    {"id":"kampung","name":"Rumah Razman","at":[-30,15],"width":13,"depth":11,"facing":-1,"style":"kampung","description":"The family’s traditional house."},
-    {"id":"store","name":"Kedai Runcit Ah Seng","at":[-10,15],"width":12,"depth":10,"facing":-1,"style":"store","description":"The general store; a message board and local accounts."},
-    {"id":"bus","name":"Hentian Bas","at":[8,10],"width":9,"depth":4,"style":"bus","description":"A shelter on the main road."},
-    {"id":"plantation","name":"Ladang Getah Lama","at":[34,17],"width":13,"depth":10,"facing":-1,"style":"plantation","description":"An abandoned rubber estate office, where Razman’s car was found nearby."},
-    {"id":"trail","name":"Denai Hutan","at":[46,1],"style":"trail","description":"A narrow trail connecting the rubber estate and bungalow."}
+  "id": "001",
+  "title": "Janji Gelap",
+  "date": "17 November 1994",
+  "place": "Pekan Seri Bayang",
+  "brief": "Dah dua malam Dato’ Razman tak balik. Kereta dia orang jumpa tepi ladang getah lama. Esok dia patut buat pengumuman besar. Satu pekan sibuk cerita pasal bomoh. Tapi siapa yang betul-betul nampak dia malam tu?",
+  "locations": [
+    {
+      "id": "police",
+      "name": "Balai Polis",
+      "at": [
+        -30,
+        -13
+      ],
+      "width": 13,
+      "depth": 10,
+      "facing": 1,
+      "style": "police",
+      "description": "Mula kat sini. Bila dah cukup bukti, hantar laporan kat meja sebelah kanan."
+    },
+    {
+      "id": "shops",
+      "name": "Kedai Lam Chin",
+      "at": [
+        -148,
+        -13
+      ],
+      "width": 12,
+      "depth": 10,
+      "facing": 1,
+      "style": "shop",
+      "description": "Nak buat panggilan jauh? Cari kaunter telefon kat deretan kedai lama."
+    },
+    {
+      "id": "mamak",
+      "name": "Restoran Bintang",
+      "at": [
+        94,
+        -13
+      ],
+      "width": 12,
+      "depth": 10,
+      "facing": 1,
+      "style": "mamak",
+      "description": "Kedai Pak Din. Pukul tiga pagi pun boleh dapat roti telur."
+    },
+    {
+      "id": "hall",
+      "name": "Dewan Seri Bayang",
+      "at": [
+        -110,
+        -213
+      ],
+      "width": 14,
+      "depth": 11,
+      "facing": 1,
+      "style": "hall",
+      "description": "Tempat orang pekan bermesyuarat. Malam tu penuh sampai ke luar."
+    },
+    {
+      "id": "bungalow",
+      "name": "Banglo Melur",
+      "at": [
+        213,
+        -213
+      ],
+      "width": 14,
+      "depth": 12,
+      "facing": 1,
+      "style": "bungalow",
+      "description": "Rumah Salmah kat hujung Jalan Melur, dekat simpang timur."
+    },
+    {
+      "id": "kampung",
+      "name": "Rumah Razman",
+      "at": [
+        -215,
+        213
+      ],
+      "width": 13,
+      "depth": 11,
+      "facing": -1,
+      "style": "kampung",
+      "description": "Rumah kayu keluarga Razman kat Kampung Seberang."
+    },
+    {
+      "id": "store",
+      "name": "Kedai Runcit Ah Seng",
+      "at": [
+        88,
+        213
+      ],
+      "width": 12,
+      "depth": 10,
+      "facing": -1,
+      "style": "store",
+      "description": "Kedai Ah Seng. Orang ladang selalu singgah sini."
+    },
+    {
+      "id": "bus",
+      "name": "Hentian Bas",
+      "at": [
+        -218,
+        -9
+      ],
+      "width": 9,
+      "depth": 4,
+      "style": "bus",
+      "description": "Bas terakhir ke bandar dah lepas."
+    },
+    {
+      "id": "plantation",
+      "name": "Ladang Getah Lama",
+      "at": [
+        218,
+        213
+      ],
+      "width": 13,
+      "depth": 10,
+      "facing": -1,
+      "style": "plantation",
+      "description": "Pejabat lama di celah pokok getah. Kereta Razman ditemui dekat sini."
+    },
+    {
+      "id": "trail",
+      "name": "Denai Hutan",
+      "at": [
+        280,
+        95
+      ],
+      "style": "trail",
+      "description": "Laluan pejalan kaki di tepi jalan timur, antara banglo dengan ladang."
+    }
   ],
-  "suspects":[
-    {"id":"salmah","name":"Salmah Suriani","role":"Spiritual adviser","loc":"bungalow","at":[-3,0],"skin":"#a87556","clothes":"#70665d","hair":"#292323","motive":"Fear of public exposure","bio":"Charming, composed and protective of her correspondence. Consulted by Razman.","dialogue":{"victim":"Dato’ Razman came for reassurance before his announcement. He was anxious about his money.","relationship":"People pay me for advice, not miracles. Haris handles the accounts.","alibi":"I was speaking at the community hall that evening. Ask the committee.","other":"Haris arranged our appointments. He often kept papers from me."},"challenge":{"appointments":"Yes, I knew Razman wanted an audit. The appointment book was kept by Haris. He was worried the audit would expose the business.","hall":"That is my signature on the hall record. I was there with the committee throughout the relevant evening."}},
-    {"id":"haris","name":"Haris Jalal","role":"Business partner","loc":"bungalow","at":[3,0],"skin":"#ab815c","clothes":"#514b37","hair":"#242b28","motive":"Conceal financial fraud","bio":"Salmah’s meticulous bookkeeper. Handles appointments, receipts and private business records.","dialogue":{"victim":"I barely knew Razman. He spoke mostly to Salmah.","relationship":"I simply keep the accounts. I had no reason to interfere with his affairs.","alibi":"I closed the bungalow and spent the evening alone there. I never visited the old estate.","other":"If you are looking for secrets, try his assistant. Faiz had access to everything."},"challenge":{"ledger":"Those entries… I entered the payments under my own account. Razman discovered the discrepancies. The audit would have ended my business.","keylog":"I cannot explain why my signed estate key return appears there. I was not honest about where I had been.","letter":"He wrote that? I did not think he had kept a copy. I will make a formal statement."}},
-    {"id":"faiz","name":"Faiz Rahman","role":"Personal assistant","loc":"mamak","at":[-3,0],"skin":"#bd906b","clothes":"#435c63","hair":"#262927","motive":"Protect a confidential deal","bio":"Efficient and increasingly nervous. Knows more about his employer’s accounts than he admits.","dialogue":{"victim":"Dato’ asked me to prepare paperwork for his announcement. Then he stopped returning calls.","relationship":"I handled his schedule. Some appointments were deliberately left off the official diary.","alibi":"I worked at the restaurant with the owner, sorting the press documents.","other":"Nadia argued with him over money. I thought it was family business."},"challenge":{"receipt":"Yes, I was here. Pak Din signed my receipt after helping me finish the documents. I hid the private meeting because I feared losing my job.","call":"He telephoned me from the estate office. He said he had discovered who altered the accounts. I panicked and did not tell the family."}},
-    {"id":"nadia","name":"Nadia Razman","role":"Daughter","loc":"kampung","at":[-3,0],"skin":"#bd8968","clothes":"#6c7871","hair":"#302724","motive":"Family inheritance dispute","bio":"Angry with her father’s spending, worried about his disappearance. Distrusts the adviser.","dialogue":{"victim":"He promised to come home for dinner. He would never disappear without telling me.","relationship":"We fought about the money he was putting into Salmah’s business. I wanted him to stop.","alibi":"I was helping at the hall with the donation accounts. My name is on the committee register.","other":"Faiz knew his schedule better than I did."},"challenge":{"family":"I wrote that note. I was angry about the transfers, never about inheritance. I wanted him to report the missing money.","hall":"The committee can confirm I was with them. I left only after the event had ended."}},
-    {"id":"azlan","name":"Azlan Karim","role":"Political rival","loc":"hall","at":[-3,0],"skin":"#967255","clothes":"#65665c","hair":"#34332b","motive":"Prevent a political announcement","bio":"A local rival, wary of the political consequences of Razman’s announcement.","dialogue":{"victim":"We disagreed about the development plan. That does not mean I wanted him harmed.","relationship":"His announcement threatened my reputation. I intended to oppose him publicly.","alibi":"I chaired the community meeting. The secretary recorded our attendance.","other":"The missing money was never part of our political disagreement."},"challenge":{"hall":"Correct. The secretary recorded me, Nadia and Salmah. We remained at the hall for the whole meeting.","photo":"The photograph proves we argued. It was about the development proposal, and I intended to answer it publicly."}}
+  "suspects": [
+    {
+      "id": "salmah",
+      "name": "Salmah Suriani",
+      "role": "Penasihat peribadi",
+      "loc": "bungalow",
+      "at": [
+        -3,
+        0
+      ],
+      "skin": "#a87556",
+      "clothes": "#70665d",
+      "hair": "#292323",
+      "motive": "Takut rahsia terbongkar",
+      "bio": "Razman selalu cari dia bila buntu. Pasal surat-surat dia, sepatah pun dia tak nak cerita.",
+      "dialogue": {
+        "victim": "Sebelum nak buat pengumuman tu, dia datang jumpa akak. Asyik tanya pasal duit dia. Sampai sejuk teh pun tak terusik.",
+        "relationship": "Akak cuma bagi nasihat, dik. Bab duit keluar masuk, Haris yang pegang.",
+        "alibi": "Malam tu akak bagi ceramah kat dewan. Tanyalah budak-budak urus setia tu.",
+        "other": "Nak jumpa akak pun kena lalu Haris dulu. Ada surat yang sampai hari ni akak tak pernah tengok."
+      },
+      "challenge": {
+        "appointments": "Haa, buku ni Haris yang simpan. Bila Dato’ sebut nak audit, terus pucat muka dia. Takut pecah lubang agaknya.",
+        "hall": "Yang ni memang tulisan akak. Dari mula sampai habis akak kat dewan dengan diorang."
+      },
+      "hello": "Masuklah. Basah lencun dah tu. Pasal Dato’ lagi, ya?"
+    },
+    {
+      "id": "haris",
+      "name": "Haris Jalal",
+      "role": "Rakan kongsi",
+      "loc": "bungalow",
+      "at": [
+        3,
+        0
+      ],
+      "skin": "#ab815c",
+      "clothes": "#514b37",
+      "hair": "#242b28",
+      "motive": "Tutup penyelewengan duit",
+      "bio": "Jaga akaun dan janji temu Salmah. Resit sekeping pun dia simpan.",
+      "dialogue": {
+        "victim": "Tak rapat pun. Kalau dia datang sini, dia cari Kak Salmah.",
+        "relationship": "Saya kira duit je. Buat apa saya nak masuk campur hal dia?",
+        "alibi": "Saya kunci pagar lepas Maghrib. Malam tu saya sorang je kat banglo. Ladang lama tu saya tak pernah jejak pun.",
+        "other": "Cuba tanya Faiz. Budak tu boleh buka semua fail Dato’."
+      },
+      "challenge": {
+        "ledger": "Mana awak dapat ni? … Ya, saya masukkan duit tu dalam akaun saya. Dato’ dah perasan. Kalau dia teruskan audit, habislah saya.",
+        "keylog": "Itu… memang saya yang pulangkan kunci. Saya tipu tadi. Malam tu saya ada pergi ladang.",
+        "letter": "Dia simpan salinan rupanya. Baiklah. Kita sambung kat balai."
+      },
+      "hello": "Sekejap, saya tengah kira ni… Ya, apa hal?"
+    },
+    {
+      "id": "faiz",
+      "name": "Faiz Rahman",
+      "role": "Pembantu peribadi",
+      "loc": "mamak",
+      "at": [
+        -3,
+        0
+      ],
+      "skin": "#bd906b",
+      "clothes": "#435c63",
+      "hair": "#262927",
+      "motive": "Lindungi urusan sulit",
+      "bio": "Tahu jadual Razman luar kepala. Sejak bos dia hilang, asyik tengok jam.",
+      "dialogue": {
+        "victim": "Dia suruh saya siapkan bahan untuk wartawan. Lepas tu saya telefon berkali-kali, satu pun dia tak angkat.",
+        "relationship": "Saya susun jadual dia. Tapi ada janji temu yang dia pesan jangan tulis dalam buku pejabat.",
+        "alibi": "Sini lah, dengan Pak Din. Kami susun kertas untuk wartawan sampai malam.",
+        "other": "Saya terdengar Nadia gaduh dengan Dato’ pasal duit. Ingatkan hal keluarga je."
+      },
+      "challenge": {
+        "receipt": "Haah, Pak Din yang tandatangan. Dia tolong saya susun kertas malam tu. Saya diam pasal janji temu tu sebab takut kena buang kerja.",
+        "call": "Ya, dia telefon dari pejabat ladang. Katanya dia dah tahu siapa usik akaun tu. Saya gelabah… keluarga dia pun saya tak bagitahu."
+      },
+      "hello": "Abang dah dengar apa-apa pasal Dato’?"
+    },
+    {
+      "id": "nadia",
+      "name": "Nadia Razman",
+      "role": "Anak Razman",
+      "loc": "kampung",
+      "at": [
+        -3,
+        0
+      ],
+      "skin": "#bd8968",
+      "clothes": "#6c7871",
+      "hair": "#302724",
+      "motive": "Berebut harta pusaka",
+      "bio": "Geram ayahnya asyik keluarkan duit. Dari tadi dia tunggu kat rumah.",
+      "dialogue": {
+        "victim": "Ayah dah janji nak balik makan. Kalau lambat sikit pun selalunya dia telefon.",
+        "relationship": "Memang kami gaduh. Berapa banyak lagi ayah nak bagi kat bisnes Kak Salmah tu?",
+        "alibi": "Saya kira duit derma kat dewan. Nama saya ada dalam buku tu.",
+        "other": "Kadang-kadang saya nak tahu ayah kat mana pun kena tanya Faiz dulu."
+      },
+      "challenge": {
+        "family": "Saya yang tulis. Orang cakap saya nak harta dia. Saya cuma nak ayah laporkan duit yang hilang tu.",
+        "hall": "Tanya ajk lain. Dah habis majlis baru saya balik."
+      },
+      "hello": "Kejap… saya ingat tadi kereta ayah."
+    },
+    {
+      "id": "azlan",
+      "name": "Azlan Karim",
+      "role": "Pesaing politik",
+      "loc": "hall",
+      "at": [
+        -3,
+        0
+      ],
+      "skin": "#967255",
+      "clothes": "#65665c",
+      "hair": "#34332b",
+      "motive": "Halang pengumuman politik",
+      "bio": "Bantah projek pembangunan Razman. Tak senang duduk bila orang sebut soal politik.",
+      "dialogue": {
+        "victim": "Kami tak sependapat pasal projek tu. Takkan sebab tu saya nak apa-apakan dia?",
+        "relationship": "Kalau dia umumkan juga, nama saya yang buruk. Saya memang nak bantah depan orang ramai.",
+        "alibi": "Saya pengerusi mesyuarat malam tu. Cuba semak dengan setiausaha saya.",
+        "other": "Duit dia hilang tu lain cerita. Kami gaduh pasal tanah."
+      },
+      "challenge": {
+        "hall": "Betul. Saya, Nadia dengan Salmah ada kat dewan sampai bersurai. Setiausaha saya yang catat.",
+        "photo": "Tengok gambar memang nampak panas. Kami tengah bertekak pasal projek tu. Saya nak jawab dalam mesyuarat seterusnya."
+      },
+      "hello": "Kalau pasal mesyuarat tu, saya dah jawab kat wartawan semalam."
+    }
   ],
-  "evidence":[
-    {"id":"report","name":"Missing person report","type":"Official record","loc":"police","at":[-3,-2],"body":"Dato’ Razman was reported missing by his daughter. His abandoned vehicle was recovered near the rubber estate. No conclusion about his whereabouts has been made.","note":"Start with the vehicle and the people he last contacted."},
-    {"id":"call","name":"Telephone counter log","type":"Telephone record","loc":"shops","at":[-3,-2],"body":"Counter operator’s record: a call originated from the old rubber estate office. Caller identified himself as Razman and requested Faiz. The operator recognised him as a regular customer.","note":"Razman was at the estate office, not merely near the plantation."},
-    {"id":"receipt","name":"Restaurant receipt","type":"Witness record","loc":"mamak","at":[3,-2],"body":"Pak Din’s signed note attached to an unpaid bill: Faiz was helping prepare press papers at Restoran Bintang throughout the relevant evening. The owner confirms he stayed there.","note":"Independently verifies Faiz’s alibi."},
-    {"id":"hall","name":"Committee register","type":"Attendance register","loc":"hall","at":[3,-2],"body":"Signed attendance and secretary’s statement: Salmah Suriani, Nadia Razman and Azlan Karim were present at the community hall throughout the relevant evening. Each was independently seen by committee members.","note":"Three suspects have independently verified alibis."},
-    {"id":"photo","name":"Annotated press photograph","type":"Photograph","loc":"hall","at":[3,2],"body":"Razman and Azlan at a public debate. A handwritten note reads: ‘Oppose the plan at next meeting.’ The photographer confirms the argument concerned the development proposal.","note":"A public political disagreement, not evidence of the disappearance."},
-    {"id":"appointments","name":"Appointment diary","type":"Diary","loc":"bungalow","at":[-4,-2],"body":"Razman: private discussion regarding account discrepancies. Planned independent audit. Haris to provide original receipts. Salmah to attend the community hall.","note":"Haris knew that Razman was pressing for an audit."},
-    {"id":"ledger","name":"Reconciled payment ledger","type":"Financial record","loc":"bungalow","at":[4,-2],"body":"Account reconciliation signed by Razman’s auditor: missing payments were diverted to Haris Jalal’s personal account. Original receipts and bank confirmations match the ledger. The other four suspects did not receive these payments.","note":"The audit establishes a personal financial motive for Haris."},
-    {"id":"family","name":"Nadia’s letter","type":"Letter","loc":"kampung","at":[3,-2],"body":"Ayah, please stop making these payments. Ask the auditor where the money really went. I do not want anything to happen to you. Please come home for dinner. — Nadia","note":"Explains the family argument and Nadia’s concern."},
-    {"id":"keylog","name":"Estate key register","type":"Signed register","loc":"store","at":[-3,-2],"body":"Custodian’s return log: Haris Jalal personally signed for the estate office key and returned it after Razman’s disappearance. The custodian confirms his identity and the signatures. No other suspect checked out access.","note":"Directly contradicts Haris’s claim that he never visited the estate."},
-    {"id":"letter","name":"Razman’s handwritten statement","type":"Recovered document","loc":"plantation","at":[3,-2],"body":"To the police: Haris brought me to this office because I discovered the missing payments. He refused to let me leave and demanded that I withdraw the audit. I will not sign anything. — Razman. The file includes the estate caretaker’s independent statement confirming Razman’s recovery alive here.","note":"Connects the responsible person, location and motive. Recovery and authentication are independently confirmed."}
+  "evidence": [
+    {
+      "id": "report",
+      "name": "Laporan orang hilang",
+      "type": "Rekod balai",
+      "loc": "police",
+      "at": [
+        -3,
+        -2
+      ],
+      "body": "Pengadu, Nadia Razman, melaporkan bapanya tidak pulang ke rumah. Kereta Dato’ Razman ditemui tanpa pemandu berhampiran ladang getah lama. Lokasi beliau masih belum diketahui.",
+      "note": "Siapa yang dia hubungi sebelum hilang? Cuba semak kaunter telefon Lam Chin."
+    },
+    {
+      "id": "call",
+      "name": "Buku panggilan",
+      "type": "Rekod telefon",
+      "loc": "shops",
+      "at": [
+        -3,
+        -2
+      ],
+      "body": "Panggilan dari pejabat ladang getah lama. Pemanggil memperkenalkan diri sebagai Razman dan minta disambungkan kepada Faiz. Saya kenal suara dia, pelanggan tetap. — Lam Chin",
+      "note": "Dia ada dalam pejabat ladang. Faiz selalu lepak kat Restoran Bintang."
+    },
+    {
+      "id": "receipt",
+      "name": "Bil Restoran Bintang",
+      "type": "Catatan saksi",
+      "loc": "mamak",
+      "at": [
+        3,
+        -2
+      ],
+      "body": "Bil belum bayar. Faiz ada dengan saya sepanjang malam tu. Kami susun kertas untuk wartawan kat meja belakang. — Pak Din, pemilik restoran (bertandatangan)",
+      "note": "Pak Din boleh sahkan cerita Faiz."
+    },
+    {
+      "id": "hall",
+      "name": "Daftar mesyuarat",
+      "type": "Kehadiran",
+      "loc": "hall",
+      "at": [
+        3,
+        -2
+      ],
+      "body": "Salmah Suriani, Nadia Razman dan Azlan Karim menandatangani daftar. Setiausaha dan ahli jawatankuasa lain mengesahkan ketiga-tiganya berada di dewan sepanjang mesyuarat malam itu.",
+      "note": "Tiga orang ada saksi masing-masing."
+    },
+    {
+      "id": "photo",
+      "name": "Gambar keratan akhbar",
+      "type": "Gambar",
+      "loc": "hall",
+      "at": [
+        3,
+        2
+      ],
+      "body": "Razman dan Azlan semasa sesi dialog. Di belakang gambar tertulis “Bantah projek dalam mesyuarat akan datang.” Jurugambar mengesahkan mereka bertengkar tentang rancangan pembangunan.",
+      "note": "Gaduh pasal projek tak semestinya ada kaitan dengan kes ni."
+    },
+    {
+      "id": "appointments",
+      "name": "Buku janji temu",
+      "type": "Diari",
+      "loc": "bungalow",
+      "at": [
+        -4,
+        -2
+      ],
+      "body": "Razman — bincang selisih akaun secara tertutup. Audit luar akan dibuat. Haris bawa resit asal. Salmah ke dewan.",
+      "note": "Haris dah tahu Razman nak semak akaun."
+    },
+    {
+      "id": "ledger",
+      "name": "Lejar bayaran",
+      "type": "Rekod kewangan",
+      "loc": "bungalow",
+      "at": [
+        4,
+        -2
+      ],
+      "body": "Semakan juruaudit Razman mendapati bayaran yang hilang masuk ke akaun peribadi Haris Jalal. Resit asal sepadan dengan pengesahan bank. Empat lagi individu yang disiasat tidak menerima bayaran. Ditandatangani oleh juruaudit.",
+      "note": "Kalau audit diteruskan, Haris yang kena."
+    },
+    {
+      "id": "family",
+      "name": "Surat Nadia",
+      "type": "Surat",
+      "loc": "kampung",
+      "at": [
+        3,
+        -2
+      ],
+      "body": "Ayah, cukuplah tu. Jangan bayar lagi. Cuba tanya juruaudit ke mana perginya duit tu. Nadia risau kalau jadi apa-apa kat ayah. Balik makan malam ni, ya. — Nadia",
+      "note": "Patutlah dua beranak ni bergaduh."
+    },
+    {
+      "id": "keylog",
+      "name": "Buku keluar masuk kunci",
+      "type": "Daftar kunci",
+      "loc": "store",
+      "at": [
+        -3,
+        -2
+      ],
+      "body": "Kunci pejabat ladang diambil sendiri oleh Haris Jalal dan dipulangkan selepas Razman hilang. Penjaga mengesahkan identiti dan kedua-dua tandatangan Haris. Tiada suspek lain meminjam kunci.",
+      "note": "Kalau Haris kata tak pernah pergi ladang, tunjuk buku ni kat dia."
+    },
+    {
+      "id": "letter",
+      "name": "Kenyataan Razman",
+      "type": "Fail ditemui",
+      "loc": "plantation",
+      "at": [
+        3,
+        -2
+      ],
+      "body": "Kepada pihak polis, Haris bawa saya ke pejabat ini selepas saya kesan bayaran yang hilang. Dia halang saya keluar dan paksa saya batalkan audit. Saya takkan tandatangan apa-apa. — Razman",
+      "note": "Connects the responsible person, location and motive. Recovery and authentication are independently confirmed."
+    }
   ],
-  "motives":["Conceal financial fraud","Fear of public exposure","Protect a confidential deal","Family inheritance dispute","Prevent a political announcement"],
-  "solution":{"suspect":"haris","motive":"Conceal financial fraud","loc":"plantation","contradiction":"haris:keylog","required":["ledger","keylog","letter","hall","receipt","call"],"explanation":"The hall record clears Salmah, Nadia and Azlan. Pak Din independently confirms Faiz’s alibi. The ledger traces the missing money to Haris, and the key register disproves his denial of visiting the estate. Razman’s authenticated statement and recovery establish the estate office and link Haris to his attempt to suppress the audit. The rumours about Salmah and the political argument were distractions. Razman is safe, and the police can proceed with the case."},
-  "constraints":[
-    {"evidence":"hall","excludeSuspects":["salmah","nadia","azlan"]},
-    {"evidence":"receipt","excludeSuspects":["faiz"]},
-    {"evidence":"ledger","motive":"Conceal financial fraud"},
-    {"evidence":"call","loc":"plantation"},
-    {"evidence":"keylog","suspect":"haris"},
-    {"evidence":"letter","suspect":"haris","motive":"Conceal financial fraud","loc":"plantation"}
+  "motives": [
+    "Tutup penyelewengan duit",
+    "Takut rahsia terbongkar",
+    "Lindungi urusan sulit",
+    "Berebut harta pusaka",
+    "Halang pengumuman politik"
   ],
-  "hints":["Check the police report, then investigate the places named in it.","Independent alibis matter more than rumours. Search the community hall and restaurant.","The bungalow’s documents may reveal why somebody feared the audit.","Check the store’s estate key register and confront the person whose alibi it contradicts.","Visit the old estate office and look for a statement. Compare it with the telephone log before filing your report."]
+  "solution": {
+    "suspect": "haris",
+    "motive": "Tutup penyelewengan duit",
+    "loc": "plantation",
+    "contradiction": "haris:keylog",
+    "required": [
+      "ledger",
+      "keylog",
+      "letter",
+      "hall",
+      "receipt",
+      "call"
+    ],
+    "explanation": "Razman selamat. Salmah, Nadia dan Azlan ada di dewan sepanjang malam tu. Pak Din pula sahkan Faiz ada di restoran. Duit yang hilang masuk ke akaun Haris. Dia kata tak pernah jejak ladang, tapi tandatangan dalam buku kunci tu dia punya. Kenyataan Razman dan penjaga ladang sahkan apa yang berlaku di pejabat tu. Haris kurung Razman supaya audit dibatalkan."
+  },
+  "constraints": [
+    {
+      "evidence": "hall",
+      "excludeSuspects": [
+        "salmah",
+        "nadia",
+        "azlan"
+      ]
+    },
+    {
+      "evidence": "receipt",
+      "excludeSuspects": [
+        "faiz"
+      ]
+    },
+    {
+      "evidence": "ledger",
+      "motive": "Tutup penyelewengan duit"
+    },
+    {
+      "evidence": "call",
+      "loc": "plantation"
+    },
+    {
+      "evidence": "keylog",
+      "suspect": "haris"
+    },
+    {
+      "evidence": "letter",
+      "suspect": "haris",
+      "motive": "Tutup penyelewengan duit",
+      "loc": "plantation"
+    }
+  ],
+  "hints": [
+    "Baca laporan kat meja kiri dalam balai.",
+    "Cari saksi kat dewan dan restoran.",
+    "Cuba semak akaun kat banglo.",
+    "Siapa pegang kunci ladang? Tanya kat kedai Ah Seng. Tunjuk rekod tu pada orang yang ceritanya tak kena.",
+    "Semak fail pejabat ladang dengan buku panggilan sebelum balik ke balai."
+  ]
 }

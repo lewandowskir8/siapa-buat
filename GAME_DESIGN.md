@@ -2,7 +2,7 @@
 
 Pekan Seri Bayang, 17 November 1994. A missing businessman. Five residents with motives and secrets. The investigation must rest on verifiable testimony and documents.
 
-The player explores a compact town in first person, finds physical evidence on furniture, collects it in the notebook, questions suspects, and presents documents to reveal contradictions. All core information stays in the case JSON. The report requires a uniquely supported suspect, motive, location, documented contradiction and six independent supporting records. Wrong deductions give category-level feedback. The notebook grid is manual and does not reveal answers. Save and resume use versioned local storage.
+The player explores a town connected by three east–west roads and three north–south roads on foot in first person or in a third-person car, finds physical evidence on furniture, collects it in the notebook, questions suspects, and presents documents to reveal contradictions. All core information stays in the case JSON. The report requires a uniquely supported suspect, motive, location, documented contradiction and six independent supporting records. Wrong deductions give category-level feedback. The notebook grid is manual and does not reveal answers. Save and resume use versioned local storage.
 
 The art direction is muted tropical low-poly geometry, cool night lighting and warm street/interior lamps. Repeated primitive meshes are instanced. High graphics enables shadows. The original score and rain ambience are separate volume-controlled tracks; effects include footsteps and document rustle. Conversations are text only.
 

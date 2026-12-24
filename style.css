@@ -9,3 +9,15 @@
 @media(pointer:coarse),(max-width:720px){#touchControls{display:flex}#helpText{display:none}.hud-top{padding:10px}.casehud{padding:9px 10px;max-width:47vw}.casehud strong{font-size:12px}.casehud span{font-size:8px}.hud-right{gap:4px}.hud-right button{padding:9px 7px}.hud-right button span{display:none}#flashStatus,#saved{bottom:150px;right:20px}#saved{bottom:170px}#toast{bottom:150px}.menu{padding:24px;background:linear-gradient(90deg,#08191bdd 0,#08191b9c 70%,#08191b4d)}.menu-inner{max-width:370px}h1{font-size:clamp(69px,18vw,113px)}.menu-foot{margin-top:12px}.tagline{font-size:17px;margin-bottom:16px}.menu nav button{padding:11px}.modal{padding:10px}.panel{padding:16px;max-height:94dvh}.panel h2{font-size:25px}.panel p{font-size:13px}.question-grid{grid-template-columns:1fr}.map .loc{font-size:8px;padding:3px}.map{aspect-ratio:1.2}.eyebrow{font-size:9px}.document p{font-size:15px}}
 @media(max-height:550px) and (orientation:landscape){.menu{align-items:flex-start;padding:12px 20px}.menu-inner{max-width:400px}h1{font-size:56px;line-height:.83;margin:10px 0}.tagline{margin:5px 0}.case-label{padding:8px 0}.menu nav{grid-template-columns:1fr 1fr}.menu nav button{padding:8px;font-size:11px}.menu-foot{display:none}.panel{max-height:95dvh}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+#speed,#prompt.driving{position:absolute;background:#0b191de0;color:#f1cf94;top:auto;bottom:58px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:4px;font:600 14px monospace}
+#speed{bottom:90px;font-size:18px}
+.map .loc{font-size:11px;max-width:19%;z-index:1}
+.map .you,.map .park{pointer-events:none}
+.map .park{position:absolute;transform:translate(-50%,-50%);color:#fff;background:#a33a2e;padding:1px 4px;font-weight:bold;font-size:11px}
+.map-key{flex-wrap:wrap}
+@media(max-width:620px){.map .loc{font-size:9px;max-width:22%}#prompt{white-space:normal;width:max-content;max-width:82%}#speed{bottom:75px}#prompt.driving{bottom:116px}}
+#radar{position:absolute;bottom:25px;left:25px;width:140px;height:140px;border-radius:50%;background:#102826db;border:2px solid #ebd5a778;box-shadow:0 5px 24px #0005}
+.map .stop{position:absolute;width:6px;height:6px;background:#ffc56b;transform:translate(-50%,-50%)}
+.map .park{z-index:3}
+@media(pointer:coarse),(max-width:740px){#radar{top:86px;bottom:auto;right:13px;left:auto;width:82px;height:82px}}
+@media(max-height:440px){#radar{top:64px;width:66px;height:66px}}
