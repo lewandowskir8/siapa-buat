@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102326"><title>Siapa Buat? — Janji Gelap</title><link rel="stylesheet" href="style.css"></head>
+<body><canvas id="world" aria-label="3D game world"></canvas>
+<div id="vignette"></div><div id="grain"></div>
+<section id="menu" class="menu">
+  <div class="menu-inner">
+    <div class="eyebrow"><span class="line"></span> PEKAN SERI BAYANG · 1994</div>
+    <h1>SIAPA<br>BUAT<span>?</span></h1><p class="tagline">Semua orang ada rahsia.</p>
+    <div class="case-label"><span class="dot"></span> CASE 001 / JANJI GELAP</div>
+    <nav><button id="newGame" class="primary">New investigation <span>↗</span></button><button id="continueGame">Continue investigation <span>→</span></button><button data-open="archives">Case archives <span>→</span></button><button data-open="settings">Settings <span>→</span></button><button data-open="about">About <span>→</span></button><a id="backLink" href="https://lewandowskir8.github.io/sapu-semua/">← Back to Lepak Lah</a></nav>
+    <div id="loadStatus" role="status">Preparing investigation…</div><div class="menu-foot">A MALAYSIAN MYSTERY · INDIE GAME</div>
+  </div>
+</section>
+<div id="hud" hidden>
+  <header class="hud-top"><div class="casehud"><span>CASE 001 / JANJI GELAP</span><strong id="objective">Investigate the disappearance</strong><small id="locationName">Pekan Seri Bayang</small></div>
+  <div class="hud-right"><button data-open="map" title="Map (M)">⌖ <span>Map</span></button><button data-open="notebook" title="Notebook (Tab)">▤ <span>Notebook</span><b id="clueCount">0/10</b></button><button id="pause" title="Pause">Ⅱ</button></div></header>
+  <div id="crosshair"><i></i></div><div id="prompt" hidden></div><div id="toast" role="status"></div>
+  <div id="helpText">WASD Move &nbsp; · &nbsp; Mouse Look &nbsp; · &nbsp; E Interact &nbsp; · &nbsp; F Torch</div>
+  <div id="touchControls"><div id="joystick"><div id="stick"></div></div><div id="touchActions"><button id="sprintBtn" aria-label="Sprint">RUN</button><button id="torchBtn" aria-label="Flashlight">✦</button><button id="interactBtn" aria-label="Interact">E</button></div></div>
+  <div id="flashStatus" hidden>✦ TORCH ON</div><div id="saved" hidden>✓ Saved</div>
+</div>
+<div id="modal" class="modal" hidden><article id="panel" class="panel"><header class="panel-head"><div><div class="eyebrow" id="panelKicker">CASE FILE / 001</div><h2 id="panelTitle"></h2></div><button id="closePanel" class="close" aria-label="Close">×</button></header><div id="panelBody"></div></article></div>
+<div id="fatal" hidden><h2>Unable to start</h2><p id="fatalText"></p><button onclick="location.reload()">Try again</button></div>
+<script src="vendor/three.min.js"></script>
+<script src="src/save.js"></script><script src="src/mystery.js"></script><script src="src/world.js"></script><script src="src/controls.js"></script><script src="src/audio.js"></script><script src="src/ui.js"></script><script src="src/main.js"></script>
+</body></html>

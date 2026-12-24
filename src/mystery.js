@@ -1,0 +1,10 @@
+(function(root){
+ const unique=a=>Array.from(new Set(a));
+ function possibilities(c,discovered){let a=[];for(const s of c.suspects)for(const motive of c.motives)for(const loc of c.locations){let candidate={suspect:s.id,motive,loc:loc.id};if(c.constraints.filter(x=>discovered.includes(x.evidence)).every(x=>(!x.excludeSuspects||!x.excludeSuspects.includes(candidate.suspect))&&(!x.suspect||x.suspect===candidate.suspect)&&(!x.motive||x.motive===candidate.motive)&&(!x.loc||x.loc===candidate.loc)))a.push(candidate)}return a}
+ function collect(s,id){if(!s.evidence.includes(id)){s.evidence.push(id);s.xp+=20;return true}return false}
+ function statement(s,id,topic,text){let key=id+':'+topic;if(!s.statements[key]){s.xp+=5;s.statements[key]=text;return true}return false}
+ function confront(c,s,id,evidence){const suspect=c.suspects.find(x=>x.id===id);if(!s.evidence.includes(evidence))return null;const answer=suspect.challenge[evidence]||"I have nothing further to add about that document.";statement(s,id,'evidence:'+evidence,answer);if(suspect.challenge[evidence]&&((id==='haris'&&['keylog','ledger'].includes(evidence))||(id==='faiz'&&evidence==='call'))){let key=id+':'+evidence;if(!s.contradictions.includes(key)){s.contradictions.push(key);s.xp+=30}}return answer}
+ function evaluate(c,s,r){const sol=c.solution,owned=unique(r.evidence||[]).filter(x=>s.evidence.includes(x));const missing=sol.required.filter(x=>!owned.includes(x));const checks={suspect:r.suspect===sol.suspect,motive:r.motive===sol.motive,loc:r.loc===sol.loc,contradiction:r.contradiction===sol.contradiction&&s.contradictions.includes(r.contradiction),evidence:missing.length===0};const score=Object.values(checks).filter(Boolean).length*20;return {success:score===100,score,checks,missing,owned}}
+ function rank(xp){return ['Rookie','Detective','Inspector','Senior Inspector','Chief Inspector','Legendary Detective'][Math.min(5,Math.floor(xp/300))]}
+ const api={possibilities,collect,statement,confront,evaluate,rank};if(typeof module!=='undefined')module.exports=api;else root.Mystery=api;
+})(typeof window==='undefined'?globalThis:window);

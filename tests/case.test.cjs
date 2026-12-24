@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'), fs=require('node:fs');
+const M=require('../src/mystery.js'), c=JSON.parse(fs.readFileSync(__dirname+'/../cases/case-001.json','utf8'));
+const all=c.evidence.map(e=>e.id), ids=c.suspects.map(s=>s.id),locs=c.locations.map(l=>l.id);
+assert.equal(new Set(all).size,all.length);assert.equal(new Set(ids).size,ids.length);
+for(const e of c.evidence)assert(locs.includes(e.loc));for(const s of c.suspects)assert(locs.includes(s.loc));assert(M.possibilities(c,[]).length>1);
+assert.deepEqual(M.possibilities(c,all),[{suspect:c.solution.suspect,motive:c.solution.motive,loc:c.solution.loc}]);
+const s={evidence:[],statements:{},contradictions:[],xp:0};
+for(const e of all)assert(M.collect(s,e));assert(!M.collect(s,all[0]));assert.equal(s.evidence.length,10);
+const r={suspect:c.solution.suspect,motive:c.solution.motive,loc:c.solution.loc,contradiction:c.solution.contradiction,evidence:c.solution.required};
+assert(!M.evaluate(c,s,r).success);
+M.confront(c,s,'haris','keylog');assert(s.contradictions.includes('haris:keylog'));
+assert(M.evaluate(c,s,r).success);assert(!M.evaluate(c,s,{...r,suspect:'salmah'}).success);assert(!M.evaluate(c,s,{...r,evidence:['letter']}).success);assert(!M.evaluate(c,{...s,evidence:[]},r).success);
+console.log('PASS: all case links, unique solution, collection, confrontation, incomplete/wrong/correct reports.');
