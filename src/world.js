@@ -109,7 +109,22 @@ if(l.style==='mamak'){this.table(g,l,-3,2,1.3,.9);this.table(g,l,3,2,1.3,.9);thi
 if(l.style==='kampung'||l.style==='bungalow'){box(g,0x4f5b51,0,.43,-d/2+.7,2.8,.86,1.15);box(g,0x70786a,0,.85,-d/2+.23,2.8,.65,.42);this.collideLocal(l,0,-d/2+.7,2.8,1.15);let radio=box(g,0x3b3632,0,.97,-d/2+.4,.52,.25,.2);box(g,0xada28a,0,.97,-d/2+.515,.38,.12,.02)}
 if(l.style==='police'){this.table(g,l,3,0,2,1);this.chair(g,3,-1);sign(g,'MEJA PEGAWAI',3,1.25,.02,1.45,.25,{bg:'#324243'})}
 if(l.style==='hall'){for(let i=0;i<3;i++){this.chair(g,-2+i*1.9,2.25);this.chair(g,-2+i*1.9,3.3)}}
-this.dress(g,l,w,d,front);let calendar=sign(g,'NOVEMBER 1994',-4.12,2.0,-d/2+.14,1.25,.8,{bg:'#d9d0af',fg:'#494b3d',border:'#736d58'});box(g,0x313b35,0,2.98,0,.065,.3,.065);let fan=new T.Group();fan.position.set(0,2.82,0);cyl(fan,0x6a6a5a,0,0,0,.16,.13,.16);for(let i=0;i<3;i++){let blade=box(fan,0x858979,Math.sin(i*Math.PI*2/3)*.48,0,Math.cos(i*Math.PI*2/3)*.48,.16,.045,.9);blade.rotation.y=i*Math.PI*2/3}g.add(fan);this.fans.push(fan);
+// Recessed lintels, window casings, louvres, gutters and rainwater pipes.
+ for(let side of [-1,1]){
+ const x=side*(door/2+(w-door)/4),edge=side*(w/2-.21);
+ for(let dx of [-1.29,1.29])box(g,roofCol,x+dx,1.66,front+.25,.098,1.61,.14);
+ box(g,roofCol,x,2.438,front+.25,2.68,.107,.17);
+ for(let j=0;j<6;j++)box(g,trim,x,2.32-j*.075,front+.256,2.48,.041,.082).rotation.x=.44;
+ cyl(g,0x4e5550,edge,1.48,front+.28,.063,2.94,.063);
+ for(let y of [.54,2.23])cyl(g,trim,edge,y,front+.28,.082,.05,.082);
+ box(g,roofCol,side*(door/2+.012),1.15,front,.085,2.25,.37);
+ if(['bungalow','kampung'].includes(l.style)){
+ for(let j=0;j<7;j++)cyl(g,side<0?0x704735:0x835542,side*(w/2-.35),1.73,-1.2+j*.16,.092,2.84,.095);
+ box(g,0x714e34,side*(w/2-.34),2.99,-.72,.25,.16,1.67);
+ }
+ }
+ box(g,roofCol,0,2.91,front+1.54,w+.6,.105,.104);
+ this.dress(g,l,w,d,front);let calendar=sign(g,'NOVEMBER 1994',-4.12,2.0,-d/2+.14,1.25,.8,{bg:'#d9d0af',fg:'#494b3d',border:'#736d58'});box(g,0x313b35,0,2.98,0,.065,.3,.065);let fan=new T.Group();fan.position.set(0,2.82,0);cyl(fan,0x6a6a5a,0,0,0,.16,.13,.16);for(let i=0;i<3;i++){let blade=box(fan,0x858979,Math.sin(i*Math.PI*2/3)*.48,0,Math.cos(i*Math.PI*2/3)*.48,.16,.045,.9);blade.rotation.y=i*Math.PI*2/3}g.add(fan);this.fans.push(fan);
 // Exterior shutters and local details.
 for(let s of [-1,1]){const x=s*(w/2+.48);let pot=cyl(g,0x815f47,x,.26,front+.46,.27,.48,.27);sphere(g,0x3e644c,x,.81,front+.46,.46,.60,.40);for(let k=0;k<4;k++){let a=k*1.57;sphere(g,0x56765a,x+Math.sin(a)*.28,.85,front+.46+Math.cos(a)*.28,.19,.48,.21)}}
 if(l.style==='kampung'){for(let x=-w/2+.4;x<w/2;x+=.5)box(g,0x826f52,x,1.64,front+.125,.035,3.1,.035)}
@@ -418,15 +433,48 @@ makeNature(){
 palm(x,z,h){let g=new T.Group();g.position.set(x,0,z);this.scene.add(g);let trunk=cyl(g,0x82745a,0,h/2,0,.14,h,.14);trunk.rotation.z=.08;for(let j=0;j<8;j++){let a=j*Math.PI/4;let verts=[],indices=[];let len=2.55;for(let i=0;i<=8;i++){let t=i/8;let v=Math.sin(t*Math.PI)*.27+.015;let y=h-.08+.7*Math.sin(t*Math.PI)-.88*t*t;let x=-h*.04+Math.cos(a)*t*len,z=Math.sin(a)*t*len;verts.push(x-Math.sin(a)*v,y,z+Math.cos(a)*v,x+Math.sin(a)*v,y,z-Math.cos(a)*v);if(i<8){let k=i*2;indices.push(k,k+1,k+2,k+1,k+3,k+2)}}let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.setIndex(indices);geo.computeVertexNormals();let m=new T.Mesh(geo,new T.MeshStandardMaterial({color:j%2?0x536e4c:0x64805c,side:T.DoubleSide,roughness:1}));g.add(m)}}
 makeRain(){let count=700,arr=new Float32Array(count*6);this.drops=[];for(let i=0;i<count;i++)this.drops.push([rnd()*60-30,rnd()*15,rnd()*60-30]);let geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(arr,3));this.rain=new T.LineSegments(geo,new T.LineBasicMaterial({color:0xaac7d3,transparent:true,opacity:.30,depthWrite:false}));this.rain.frustumCulled=false;this.scene.add(this.rain)}
 addEvidence(e){let l=this.c.locations.find(x=>x.id===e.loc),pos=this.worldPoint(l,e.at[0],.90,e.at[1]);let g=new T.Group();g.position.copy(pos);g.rotation.y=(l.facing===-1?Math.PI:0)+.14;this.scene.add(g);let color=e.type==='Gambar'?0xddd5af:0xe5dfc5;box(g,0x6e583b,0,.013,0,.56,.025,.41);box(g,color,0,.033,0,.5,.015,.36);for(let i=0;i<5;i++)box(g,0x7b8170,-.045,.044,-.12+i*.054,.31+(i%2)*.06,.003,.014);if(e.type==='Diari')box(g,0x98624d,-.24,.047,0,.06,.03,.36);if(e.type==='Gambar')box(g,0x485a50,0,.045,0,.27,.006,.25);this.targets.push({type:'evidence',id:e.id,name:e.name,point:pos.clone().add(new T.Vector3(0,.12,0)),group:g})}
-addNPC(s){let l=this.c.locations.find(x=>x.id===s.loc),pos=this.worldPoint(l,s.at[0],.14,s.at[1]),g=new T.Group();g.position.copy(pos);g.rotation.y=l.facing===-1?Math.PI:0;this.scene.add(g);let skin=s.skin,cloth=s.clothes,hair=s.hair;let head=sphere(g,skin,0,1.58,0,.13,.18,.125);sphere(g,hair,0,1.67,-.018,.133,.12,.127);if(s.id==='salmah'||s.id==='nadia'){sphere(g,hair,0,1.49,-.07,.143,.24,.105)}sphere(g,skin,0,1.47,.015,.064,.09,.063);let torso=sphere(g,cloth,0,1.13,0,.225,.35,.145);sphere(g,cloth,0,.93,0,.19,.16,.14);for(let a of [-1,1]){let arm=cyl(g,cloth,a*.225,1.1,0,.065,.47,.065);arm.rotation.z=a*.13;cyl(g,skin,a*.265,.84,.015,.055,.22,.055);sphere(g,skin,a*.268,.71,.02,.055,.075,.052);cyl(g,0x363c3a,a*.095,.49,0,.089,.76,.093);sphere(g,0x303831,a*.095,.11,.045,.09,.08,.15);sphere(g,0x292925,a*.048,1.60,.114,.022,.014,.009);sphere(g,skin,a*.13,1.57,0,.025,.045,.024)}sphere(g,skin,0,1.56,.128,.023,.04,.033);box(g,0x805d50,0,1.5,.119,.047,.009,.012);if(s.id==='haris')box(g,0x64523a,0,1.18,.14,.05,.28,.02);if(s.id==='salmah')sphere(g,cloth,0,1.61,-.022,.145,.21,.139);if(s.id==='salmah'){sphere(g,skin,0,1.59,.06,.107,.15,.09);for(let a of [-1,1])sphere(g,0x252826,a*.043,1.60,.143,.013,.009,.008);sphere(g,skin,0,1.56,.148,.017,.032,.018)}
-const headRig=new T.Group();headRig.position.y=1.44;g.add(headRig);
+addNPC(s){let l=this.c.locations.find(x=>x.id===s.loc),pos=this.worldPoint(l,s.at[0],.14,s.at[1]),g=new T.Group();g.position.copy(pos);g.rotation.y=l.facing===-1?Math.PI:0;this.scene.add(g);let skin=s.skin,cloth=s.clothes,hair=s.hair;// Elliptical cross sections give the jaw, shoulders and waist different profiles.
+ const form=(color,profile,depth,x=0,z=0)=>{
+ const geo=new T.LatheGeometry(profile.map(([y,r])=>new T.Vector2(r,y)),20);
+ // Keep the origin on the head for the independent neck animation.
+ const base=profile[0][0];
+ geo.translate(0,-base,0);
+ return mesh(g,geo,color,x,base,z,1,1,depth);
+ };
+ const scarf=s.id==='salmah',long=s.id==='nadia';
+
+ form(skin,[[1.46,.047],[1.49,.083],[1.555,.108],[1.64,.112],[1.7,.085],[1.73,0]],1.04,0,.014);
+ sphere(g,skin,0,1.42,0,.065,.104,.065);
+ form(scarf?cloth:hair,[[1.625,.11],[1.68,.118],[1.73,.089],[1.753,0]],1.08,0,-.003);
+ sphere(g,scarf?cloth:hair,0,1.59,-.054,.115,.149,.095);
+ if(long)sphere(g,hair,0,1.47,-.103,.134,.22,.082);
+ if(scarf)form(cloth,[[1.27,.206],[1.39,.174],[1.49,.13],[1.61,.128],[1.7,.108],[1.75,.046],[1.76,0]],.86,0,-.035);
+ form(cloth,[[.848,.193],[.97,.172],[1.17,.202],[1.31,.227],[1.365,.182],[1.404,.075]],.675);
+ for(let a of [-1,1]){
+ const side=a*.219;
+ sphere(g,cloth,side,1.272,0,.078,.09,.094);
+ cyl(g,cloth,side+a*.013,1.146,0,.073,.266,.081).rotation.z=a*.105;
+ sphere(g,cloth,a*.245,1.012,0,.065,.074,.072);
+ const sleeve=scarf||long;
+ cyl(g,sleeve?cloth:skin,a*.245,.897,.047,.052,.255,.061).rotation.x=-.36;
+ sphere(g,skin,a*.245,.74,.105,.043,.08,.046);
+ form(0x303738,[[.105,.074],[.39,.073],[.54,.081],[.855,.097],[.93,.085]],1.1,a*.096);
+ sphere(g,0x242323,a*.097,.074,.038,.085,.071,.153);
+ sphere(g,0x332823,a*.044,1.593,.118,.015,.007,.006);
+ if(!scarf)sphere(g,skin,a*.111,1.559,0,.017,.032,.018);
+ }
+ sphere(g,skin,0,1.56,.126,.016,.032,.022);
+ sphere(g,0x894e44,0,1.516,.116,.031,.005,.006);
+ if(s.id==='haris')box(g,0x673437,0,1.167,.139,.044,.344,.013);
+ else for(let i=0;i<4;i++)sphere(g,0xd8c9a4,0,1.29-i*.084,.139-i*.007,.008,.008,.007);
+ const headRig=new T.Group();headRig.position.y=1.44;g.add(headRig);
  const eyes=[];
  for(let m of [...g.children])if(m!==headRig&&m.position.y>=1.45){
  m.position.y-=1.44;headRig.add(m);
  if(m.position.y>.15&&m.position.y<.17&&m.position.z>.1)eyes.push(m);
  }
  for(let a of [-1,1]){
- box(headRig,hair,a*.047,.19,s.id==='salmah'?.143:.116,.048,.009,.012).rotation.z=a*.13;
+ box(headRig,hair,a*.044,.174,.12,.048,.009,.012).rotation.z=a*.13;
  box(g,cloth,a*.054,1.363,.109,.088,.092,.028).rotation.z=a*.55;
  }
  if(s.id==='salmah'||s.id==='nadia'){
@@ -437,7 +485,7 @@ const headRig=new T.Group();headRig.position.y=1.44;g.add(headRig);
  if(s.id==='azlan')box(headRig,0x202123,0,.29,0,.25,.12,.23);
  }
  if(s.id==='faiz')box(g,0xe5e0c2,.105,1.19,.123,.069,.099,.017);
- if(s.id==='haris')box(headRig,0x362d26,0,.089,.123,.084,.017,.013);
+ if(s.id==='haris')box(headRig,0x362d26,0,.089,.13,.084,.017,.013);
  this.npcs.push({g,headRig,eyes,home:g.rotation.y,phase:rnd()*6});
 this.targets.push({type:'npc',id:s.id,name:s.name,point:pos.clone().add(new T.Vector3(0,1.28,0)),group:g});this.colliders.push({x:pos.x,z:pos.z,w:.47,d:.47})}
 addReport(){let l=this.c.locations[0],p=this.worldPoint(l,3,.91,0);let g=new T.Group();g.position.copy(p);this.scene.add(g);box(g,0x5e715e,0,.04,0,.53,.08,.37);box(g,0xe0d4b4,0,.085,0,.48,.025,.30);this.targets.push({type:'report',id:'report-desk',name:'Hantar laporan',point:p.clone().add(new T.Vector3(0,.15,0)),group:g})}
@@ -499,7 +547,7 @@ nearest(){
  if(this.auto.position.distanceTo(this.player)<3.58&&this.lineClear(this.auto.position))return {type:'car',name:'Naik kereta'};
  let dir=new T.Vector3();this.camera.getWorldDirection(dir);let best=null,score=1e9;for(let t of this.targets){let v=t.point.clone().sub(this.camera.position),dist=v.length(),dot=v.normalize().dot(dir);if(dist<3.0&&dot>.64&&this.lineClear(t.point)){let sc=dist+(1-dot)*4;if(sc<score){score=sc;best=t}}}return best}
 getLocation(){let p=this.player;let a=this.c.locations.filter(l=>Math.abs(p.x-l.at[0])<(l.width||7)/2+1&&Math.abs(p.z-l.at[1])<(l.depth||10)/2+1);return a[0]||null}
-setQuality(s){this.settings=s;this.camera.fov=s.fov;this.camera.updateProjectionMatrix();const q=s.quality;this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q==='high'?1.6:q==='medium'?1:0.70));this.renderer.shadowMap.enabled=q==='high';this.moon.castShadow=q==='high';this.resize()}
+setQuality(s){this.settings=s;this.camera.fov=s.fov;this.camera.updateProjectionMatrix();const q=s.quality;this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,q==='high'?1.6:q==='medium'?(window.matchMedia?.('(pointer:coarse)').matches?.9:1):0.70));this.renderer.shadowMap.enabled=q==='high';this.moon.castShadow=q==='high';this.resize()}
 resize(){this.renderer.setSize(innerWidth,innerHeight,false);this.camera.aspect=innerWidth/innerHeight;this.camera.updateProjectionMatrix()}
 update(dt,active){this.time+=dt;let p=this.player;
 if(active&&this.driving){

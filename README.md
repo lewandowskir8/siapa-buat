@@ -46,3 +46,9 @@ The playable area spans about 614 by 480 metres. The three east–west roads are
 Walk up to the red sedan outside the station and press E. W accelerates, S brakes then reverses, A/D steer, Space brakes and E exits at a stop. On touch, use the stick and hold BREK to stop. The small map rotates with the camera. M opens the north-up map. Its destination arrow points directly at the location, so use the map to choose turns. Existing saves reopen by the station on first migration and retain case progress. Later saves also remember the car, whether you were driving and your selected destination.
 
 Only case buildings are enterable. Surrounding terraces are scenery. There is no simulated traffic or voice acting.
+
+## 0.3 guided investigation
+
+Tap the gold objective button or press G to travel to a stop, face the clue once inside, inspect it at close range, or open the final accusation after five leads. Driving and witness interviews remain available. Custom map pins override guidance until arrival. Returning players keep collected IDs and notes, but the story and final document have changed. Choose a new investigation for the full revised story.
+
+Run `node tests/guide.test.cjs` for the simulated touch route and ending. The older report evaluator remains for historical tests only.

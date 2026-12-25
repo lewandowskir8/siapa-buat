@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — Guided investigation
+
+- Increased touch look speed with separate horizontal and vertical multipliers, faster walking and a shorter joystick throw.
+- Added five automatic destinations, optional travel to entrances, clue-facing assistance, and a suspect-only verdict. Revised the fictional outcome and evidence.
+- Reshaped characters, added exterior details and reduced the two residential footprints.
+- Added a simulated phone flow test. Real device performance and visual fidelity remain unverified.
+
 ## 0.2.0 — Pekan Seri Bayang
 
 - Added a driveable sedan, chase camera, brakes, reverse, on-foot transitions, rotating local map, destination bearings and parking persistence.

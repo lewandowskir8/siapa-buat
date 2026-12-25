@@ -3,7 +3,7 @@
   "title": "Janji Gelap",
   "date": "17 November 1994",
   "place": "Pekan Seri Bayang",
-  "brief": "Dah dua malam Dato’ Razman tak balik. Kereta dia orang jumpa tepi ladang getah lama. Esok dia patut buat pengumuman besar. Satu pekan sibuk cerita pasal bomoh. Tapi siapa yang betul-betul nampak dia malam tu?",
+  "brief": "“Kalau aku tak balik, jangan percaya orang yang pulangkan kunci tu.” Itu saja yang Nadia sempat dengar sebelum talian putus. Dua malam dah ayah dia hilang. Pagi ni, polis jumpa kereta Dato’ Razman dekat ladang.",
   "locations": [
     {
       "id": "police",
@@ -16,7 +16,7 @@
       "depth": 10,
       "facing": 1,
       "style": "police",
-      "description": "Mula kat sini. Bila dah cukup bukti, hantar laporan kat meja sebelah kanan."
+      "description": "Mula kat sini. Bila dah cukup petunjuk, kau boleh buat tuduhan dari mana-mana."
     },
     {
       "id": "shops",
@@ -64,8 +64,8 @@
         213,
         -213
       ],
-      "width": 14,
-      "depth": 12,
+      "width": 12,
+      "depth": 9.5,
       "facing": 1,
       "style": "bungalow",
       "description": "Rumah Salmah kat hujung Jalan Melur, dekat simpang timur."
@@ -77,8 +77,8 @@
         -215,
         213
       ],
-      "width": 13,
-      "depth": 11,
+      "width": 12,
+      "depth": 9.5,
       "facing": -1,
       "style": "kampung",
       "description": "Rumah kayu keluarga Razman kat Kampung Seberang."
@@ -182,7 +182,7 @@
       "challenge": {
         "ledger": "Mana awak dapat ni? … Ya, saya masukkan duit tu dalam akaun saya. Dato’ dah perasan. Kalau dia teruskan audit, habislah saya.",
         "keylog": "Itu… memang saya yang pulangkan kunci. Saya tipu tadi. Malam tu saya ada pergi ladang.",
-        "letter": "Dia simpan salinan rupanya. Baiklah. Kita sambung kat balai."
+        "letter": "Penjaga nampak muka orang tu ke? Dah gelap masa tu…"
       },
       "hello": "Sekejap, saya tengah kira ni… Ya, apa hal?"
     },
@@ -287,7 +287,7 @@
         -3,
         -2
       ],
-      "body": "Panggilan dari pejabat ladang getah lama. Pemanggil memperkenalkan diri sebagai Razman dan minta disambungkan kepada Faiz. Saya kenal suara dia, pelanggan tetap. — Lam Chin",
+      "body": "9.05 malam — Razman telefon Faiz dari pejabat ladang. 9.14 malam — dia minta sambungkan ke rumah. Saya dengar dia sebut pasal kunci. Lepas tu bunyi kerusi jatuh. Talian terus putus. — Lam Chin",
       "note": "Dia ada dalam pejabat ladang. Faiz selalu lepak kat Restoran Bintang."
     },
     {
@@ -371,20 +371,20 @@
         -3,
         -2
       ],
-      "body": "Kunci pejabat ladang diambil sendiri oleh Haris Jalal dan dipulangkan selepas Razman hilang. Penjaga mengesahkan identiti dan kedua-dua tandatangan Haris. Tiada suspek lain meminjam kunci.",
-      "note": "Kalau Haris kata tak pernah pergi ladang, tunjuk buku ni kat dia."
+      "body": "Kunci tunggal pejabat ladang • 8.45 malam — dipinjam oleh Haris Jalal. 9.40 malam — dipulangkan sendiri. Ah Seng sahkan tandatangan dan masa. Penjaga ikut lelaki yang keluar tadi sampai ke kedai tanpa terlepas pandang.",
+      "note": "Padankan masa dalam buku ni dengan laporan penjaga."
     },
     {
       "id": "letter",
-      "name": "Kenyataan Razman",
-      "type": "Fail ditemui",
+      "name": "Fail tempat kejadian",
+      "type": "Laporan polis",
       "loc": "plantation",
       "at": [
         3,
         -2
       ],
-      "body": "Kepada pihak polis, Haris bawa saya ke pejabat ini selepas saya kesan bayaran yang hilang. Dia halang saya keluar dan paksa saya batalkan audit. Saya takkan tandatangan apa-apa. — Razman",
-      "note": "Connects the responsible person, location and motive. Recovery and authentication are independently confirmed."
+      "body": "Dato’ Razman ditemui mati di pejabat ladang. Doktor sahkan dia dibunuh antara 9.15 dan 9.30 malam. Penjaga nampak dua orang masuk. Tepat 9.32, seorang saja keluar dan kunci pintu. Tak ada pintu lain. Tingkap semua berjeriji.",
+      "note": "Satu je kunci yang boleh buka pintu tu. Siapa pegang malam tu?"
     }
   ],
   "motives": [
@@ -407,7 +407,7 @@
       "receipt",
       "call"
     ],
-    "explanation": "Razman selamat. Salmah, Nadia dan Azlan ada di dewan sepanjang malam tu. Pak Din pula sahkan Faiz ada di restoran. Duit yang hilang masuk ke akaun Haris. Dia kata tak pernah jejak ladang, tapi tandatangan dalam buku kunci tu dia punya. Kenyataan Razman dan penjaga ladang sahkan apa yang berlaku di pejabat tu. Haris kurung Razman supaya audit dibatalkan."
+    "explanation": "Haris Jalal bunuh Razman untuk tutup penyelewengan duit. Razman masih hidup masa telefon pukul 9.14. Penjaga nampak seorang saja keluar lepas tu dan ikut dia sampai ke kedai. Pukul 9.40, Haris sendiri pulangkan satu-satunya kunci pejabat. Lejar pula tunjuk duit masuk ke akaun dia."
   },
   "constraints": [
     {
@@ -438,8 +438,6 @@
     },
     {
       "evidence": "letter",
-      "suspect": "haris",
-      "motive": "Tutup penyelewengan duit",
       "loc": "plantation"
     }
   ],
@@ -448,6 +446,28 @@
     "Cari saksi kat dewan dan restoran.",
     "Cuba semak akaun kat banglo.",
     "Siapa pegang kunci ladang? Tanya kat kedai Ah Seng. Tunjuk rekod tu pada orang yang ceritanya tak kena.",
-    "Semak fail pejabat ladang dengan buku panggilan sebelum balik ke balai."
+    "Periksa fail kat pejabat ladang. Bandingkan masa dengan rekod telefon dan daftar kunci."
+  ],
+  "route": [
+    [
+      "report",
+      "Baca laporan Nadia"
+    ],
+    [
+      "call",
+      "Jejak panggilan terakhir"
+    ],
+    [
+      "letter",
+      "Apa jadi kat ladang?"
+    ],
+    [
+      "keylog",
+      "Siapa pulangkan kunci?"
+    ],
+    [
+      "ledger",
+      "Ke mana duit tu pergi?"
+    ]
   ]
 }
