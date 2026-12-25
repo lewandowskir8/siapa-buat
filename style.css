@@ -21,3 +21,17 @@
 .map .park{z-index:3}
 @media(pointer:coarse),(max-width:740px){#radar{top:86px;bottom:auto;right:13px;left:auto;width:82px;height:82px}}
 @media(max-height:440px){#radar{top:64px;width:66px;height:66px}}
+#guide{display:block;margin-top:7px;pointer-events:auto;background:#ecc17e;color:#192828;font-weight:750;font-size:13px;padding:9px 12px;min-height:40px}
+#touchActions #interactBtn{font-size:13px;width:72px;height:72px}
+#sprintBtn{touch-action:none}
+@media(pointer:coarse),(max-width:720px){
+ #joystick{width:100px;height:100px}
+ #touchActions{gap:5px}
+ #touchActions button{font-size:12px}
+ #touchControls{left:10px;right:10px}
+ .casehud{max-width:54vw}
+ .casehud small{display:block;font-size:11px}
+ #prompt{top:52%;font-size:12px}
+ #radar{top:66px}
+}
+@media(max-height:450px){#guide{padding:5px 10px;min-height:32px}.casehud{padding:5px 8px}#prompt{top:47%}}

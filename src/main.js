@@ -1,7 +1,7 @@
 (async function(){
 const $=s=>document.querySelector(s);
 class Game{
-constructor(c){this.case=c;this.settings=Save.settings();this.state=Save.fresh();this.running=false;this.ready=false;this.waypoint=null;this.world=new World($('#world'),c,this.settings);this.ui=new UI(this);this.controls=new Controls(this.world,this);this.audio=new AudioSystem(this.settings);this.ready=true;this.refreshMenu();$('#loadStatus').textContent='Sedia · Kes 001';$('#newGame').disabled=false;this.t=performance.now();this.lastSave=0;this.lastHUD=0;this.loop=this.loop.bind(this);requestAnimationFrame(this.loop);window.addEventListener('pagehide',()=>this.save(false))}
+constructor(c){this.case=c;this.settings=Save.settings();this.state=Save.fresh();this.running=false;this.ready=false;this.waypoint=null;this.world=new World($('#world'),c,this.settings);this.ui=new UI(this);this.controls=new Controls(this.world,this);this.audio=new AudioSystem(this.settings);$('#guide').onclick=()=>this.followLead();this.ready=true;this.refreshMenu();$('#loadStatus').textContent='Sedia · Kes 001';$('#newGame').disabled=false;this.t=performance.now();this.lastSave=0;this.lastHUD=0;this.loop=this.loop.bind(this);requestAnimationFrame(this.loop);window.addEventListener('pagehide',()=>this.save(false))}
 refreshMenu(){$('#continueGame').disabled=!Save.load()}
 start(resume){this.state=resume?(Save.load()||Save.fresh()):Save.fresh();const w=this.world;
  if(!this.state.car){
@@ -23,9 +23,41 @@ toast(t){const a=$('#toast');a.textContent=t;a.classList.add('on');clearTimeout(
 save(show=true){if(!this.running)return;const w=this.world,a=w.auto;
  this.state.pin=this.waypoint;this.state.car=[a.position.x,a.position.z,a.rotation.y,w.driving];
  this.state.position=w.player.toArray();this.state.yaw=this.world.yaw;this.state.pitch=this.world.pitch;let ok=Save.save(this.state);if(show&&ok){$('#saved').hidden=false;clearTimeout(this.savedTimer);this.savedTimer=setTimeout(()=>$('#saved').hidden=true,1200)}if(!ok&&show)this.toast('Tak dapat simpan dalam pelayar ni.')}
+lead(){
+ const step=this.case.route.find(([id])=>!this.state.evidence.includes(id));
+ if(!step)return null;
+ const target=this.world.targets.find(t=>t.id===step[0]);
+ const loc=this.case.locations.find(l=>l.id===this.case.evidence.find(e=>e.id===step[0]).loc);
+ return {target,loc,title:step[1]};
+}
+followLead(){
+ if(!this.canMove())return;
+ const w=this.world,lead=this.lead();
+ if(!lead&&!this.waypoint){this.ui.report();return}
+ const l=this.case.locations.find(l=>l.id===this.waypoint)||lead.loc;
+ if(w.driving&&Math.abs(w.speed)>1){this.toast('Brek dulu.');return}
+ const same=lead?.loc===l;
+ const near=same&&!w.driving&&w.getLocation()===l;
+ if(near&&w.player.distanceTo(lead.target.point)<3&&w.lineClear(lead.target.point)){
+ this.ui.inspect(lead.target);return;
+ }
+ this.controls.reset();
+ const f=l.facing||1;
+ if(!near){
+ const [x,z]=l.at;
+ w.restore({car:[l.style==='trail'?268:x,l.style==='trail'?z:z+f*(Math.abs(z)-2),-Math.PI/2,false]});
+ w.player.set(x,1.65,z+f*((l.depth||0)/2+.62));
+ w.yaw=f===1?0:Math.PI;w.pitch=0;
+ }
+ if(same){
+ const q=lead.target.point.clone().sub(w.player);
+ w.yaw=Math.atan2(-q.x,-q.z);w.pitch=Math.atan2(q.y,Math.hypot(q.x,q.z));
+ }
+ this.waypoint=null;this.save(false);this.updateHUD();
+}
 radar(){
  const w=this.world,p=w.player,map=$('#radar'),ctx=map.getContext('2d');
- map.hidden=!w.driving&&!this.waypoint;
+ map.hidden=!w.driving&&!this.waypoint&&!this.lead();
  if(map.hidden)return;
  ctx.save();ctx.clearRect(0,0,220,220);ctx.translate(110,110);
  ctx.rotate(w.driving?w.follow:w.yaw);
@@ -34,7 +66,7 @@ radar(){
  for(const z of w.roads.z){ctx.moveTo(-270,z);ctx.lineTo(270,z)}
  ctx.stroke();
  for(const l of this.case.locations){
- ctx.fillStyle=l.id===this.waypoint?'#ffbe4f':'#ddd6b8';
+ ctx.fillStyle=l.id===(this.waypoint||this.lead()?.loc.id)?'#ffbe4f':'#ddd6b8';
  ctx.fillRect(l.at[0]-6,l.at[1]-5,12,10);
  }
  if(!w.driving){ctx.fillStyle='#ed6046';ctx.fillRect(w.auto.position.x-4,w.auto.position.z-4,8,8)}
@@ -44,15 +76,34 @@ updateHUD(){this.radar();let s=this.state;$('#clueCount').textContent=s.evidence
  const w=this.world,r=w.driving?w.follow:w.yaw;
  const angle=Math.atan2(w.player.x-l.at[0],w.player.z-l.at[1])-r;
  text='↑↖←↙↓↘→↗'[(Math.round(angle*4/Math.PI)%8+8)%8]+' '+l.name+' · '+d+' m';
- }}$('#objective').textContent=text;
+ }}const lead=this.lead(),button=$('#guide'),world=this.world;
+ button.hidden=s.completed&&!this.waypoint;
+ button.textContent=this.waypoint?'Terus ke sana →':'Pilih suspek →';
+ if(!this.waypoint&&!s.completed){
+ if(!lead)text='Siapa bunuh Razman?';
+ else{
+ const {target,loc,title}=lead,inside=world.getLocation()===loc&&!world.driving;
+ const dest=inside?target.point:world.worldPoint(loc,0,0,(loc.depth||0)/2+.62);
+ const dx=world.player.x-dest.x,dz=world.player.z-dest.z;
+ const angle=Math.atan2(dx,dz)-(world.driving?world.follow:world.yaw);
+ const dist=Math.hypot(dx,dz);
+ const close=inside&&world.player.distanceTo(target.point)<3&&world.lineClear(target.point);
+ text=(close?'◆':'↑↖←↙↓↘→↗'[(Math.round(angle*4/Math.PI)%8+8)%8])+' '+title+' · '+Math.ceil(dist)+' m';
+ $('#locationName').textContent=(this.case.route.length-this.case.route.filter(([id])=>!s.evidence.includes(id)).length+1)+'/5 · '+loc.name;
+ button.textContent=close?'Periksa →':inside?'Pandang bukti':'Terus ke sana →';
+ }
+ }
+ $('#objective').textContent=text;
 const w=this.world,drive=w.driving;
- $('#helpText').textContent=drive?'W maju · S brek / undur · A D belok · Ruang brek · E turun':'WASD gerak · Tetikus pandang · E guna · F lampu · M peta';
+ $('#helpText').textContent=drive?'W maju · S brek / undur · A D belok · Ruang brek · E turun':'WASD gerak · Tetikus pandang · E guna · G panduan · M peta';
  $('#crosshair').hidden=drive;$('#torchBtn').hidden=drive;
  $('#sprintBtn').textContent=drive?'BREK':'LARI';
  $('#speed').hidden=!drive;
  if(drive)$('#speed').textContent=Math.round(Math.abs(w.speed)*3.6)+' km/j'+(w.speed<0?'  R':'');
  $('#prompt').classList.toggle('driving',drive);
- let target=this.canMove()?this.world.nearest():null,p=$('#prompt');p.hidden=!target;if(target)p.textContent='E · '+(target.type==='npc'?'Tanya ':target.type==='evidence'?(s.evidence.includes(target.id)?'Semak ':'Periksa '):'')+target.name}
+ let target=this.canMove()?this.world.nearest():null;
+ $('#interactBtn').textContent=drive?'Turun':target?.type==='car'?'Naik':target?.type==='npc'?'Tanya':target?'Periksa':'Guna';
+ let p=$('#prompt');p.hidden=!target;if(target)p.textContent='E · '+(target.type==='npc'?'Tanya ':target.type==='evidence'?(s.evidence.includes(target.id)?'Semak ':'Periksa '):'')+target.name}
 loop(now){let dt=Math.min(.055,(now-this.t)/1000);this.t=now;if(this.running){let old=this.world.player.clone();this.controls.step(dt);if(!this.world.driving&&this.world.player.distanceTo(old)>.009&&now-(this.lastFoot||0)>500){this.lastFoot=now;this.audio.effect(this.world.getLocation()?'tile':'wet',.4)}if(now-this.lastSave>6000){this.lastSave=now;this.save(false)}if(now-this.lastHUD>100){this.lastHUD=now;this.updateHUD()}}if(this.canMove()||!this.rendered||now-this.rendered>65){
  this.world.update(Math.min(.1,(now-(this.rendered||now))/1000),this.running);this.rendered=now;
  }requestAnimationFrame(this.loop)}
