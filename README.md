@@ -35,7 +35,7 @@ Run `node tests/case.test.cjs`. Run `node --check` for each JavaScript file.
 
 ## First release limitations
 
-One authored case. No procedural generator or future cases yet. Interiors and NPCs use lightweight procedural models. Scripted text interrogation, no voice acting. Document inspection is text based. Performance on phones has not been benchmarked. GitHub Pages setup is independent of the game source.
+One authored case. No procedural generator or future cases yet. Interiors and NPCs combine procedural geometry with CC0 meshes documented in ASSETS.md. Scripted text interrogation, no voice acting. Document inspection is text based. Performance on phones has not been benchmarked. GitHub Pages setup is independent of the game source.
 
 The case and characters are fictional. The story is not a reconstruction of any real crime.
 

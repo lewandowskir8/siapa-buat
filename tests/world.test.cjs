@@ -3,6 +3,7 @@ global.window={devicePixelRatio:1,addEventListener(){}};global.innerWidth=1280;g
 const canvas={width:512,height:96,getContext(){return {fillRect(){},strokeRect(){},fillText(){}}}};
 global.document={createElement:()=>({...canvas})};
 THREE.WebGLRenderer=class{constructor(){this.shadowMap={}}setPixelRatio(){}setSize(){}render(){}};
+require('../src/models.js');
 require('../src/world.js');const c=require('../cases/case-001.json'), w=new window.World({},c,{fov:72,quality:'medium'});
 assert(!w.blocked(-30,3),'spawn is clear');assert(w.blocked(-30,-18),'back wall is solid');
 const grid=.5,start=[Math.round(w.player.x/grid),Math.round(w.player.z/grid)],seen=new Set([start.join(',')]),q=[start];

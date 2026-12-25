@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.3.0 — Guided investigation
+- Added offline CC0 face and chair meshes, timber flooring, fabric and plaster finishes. See ASSETS.md.
 - Replaced numbered booths and generic shop stock at Lam Chin with a compact telephone counter, pigeonholes and waiting bench. Corrected sign backs and grouped home furnishings.
 
 - Increased touch look speed with separate horizontal and vertical multipliers, faster walking and a shorter joystick throw.

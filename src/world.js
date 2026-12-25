@@ -10,7 +10,77 @@ const cyl=(g,c,x,y,z,sx,sy,sz)=>mesh(g,cylGeo,c,x,y,z,sx,sy,sz);
 function sign(g,text,x,y,z,w,h,style={}){let c=document.createElement('canvas');c.width=512;c.height=96;let a=c.getContext('2d');a.fillStyle=style.bg||'#243d38';a.fillRect(0,0,512,96);a.strokeStyle=style.border||'#d0c29a';a.lineWidth=5;a.strokeRect(8,8,496,80);a.fillStyle=style.fg||'#e3d8bb';a.font='bold '+(text.length>19?34:text.length>13?40:49)+'px Arial';a.textAlign='center';a.textBaseline='middle';a.fillText(text,256,50,475);let tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;let p=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex,side:T.FrontSide}));p.position.set(x,y,z);g.add(p);return p}
 function roof(g,w,d,y,c){let shape=new T.Shape();shape.moveTo(-w/2-.45,0);shape.lineTo(0,1.5);shape.lineTo(w/2+.45,0);shape.closePath();let geo=new T.ExtrudeGeometry(shape,{depth:d+.8,bevelEnabled:false});geo.translate(0,0,-d/2-.4);let r=new T.Mesh(geo,mat(c));r.position.y=y;r.castShadow=true;g.add(r);const slope=Math.atan2(1.5,w/2+.45);let l=box(g,c,-w/4-.22,y+.75,0,Math.hypot(w/2+.45,1.5),.11,d+1.1);l.rotation.z=slope;let rr=box(g,c,w/4+.22,y+.75,0,Math.hypot(w/2+.45,1.5),.11,d+1.1);rr.rotation.z=-slope;
  for(let z=-d/2;z<d/2+.5;z+=.68){let a=box(g,0x4f5149,-w/4-.22,y+.82,z,Math.hypot(w/2+.45,1.5),.045,.035);a.rotation.z=slope;let b=box(g,0x4f5149,w/4+.22,y+.82,z,Math.hypot(w/2+.45,1.5),.045,.035);b.rotation.z=-slope}}
-function tile(g,w,d){let c=document.createElement('canvas');c.width=c.height=128;let a=c.getContext('2d');a.fillStyle='#7d887c';a.fillRect(0,0,128,128);for(let i=0;i<4;i++)for(let j=0;j<4;j++){a.fillStyle=(i+j)%2?'#a9ab93':'#929b8a';a.fillRect(i*32+1,j*32+1,30,30)}let tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(w/2,d/2);let m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshStandardMaterial({map:tex,roughness:.85}));m.rotation.x=-Math.PI/2;m.position.y=.135;m.receiveShadow=true;g.add(m)}
+// One shared indexed mesh per part. Positions are signed fixed point metres or model units.
+const shapes={};
+function model(id){
+ if(shapes[id])return shapes[id];
+ const [coords,indices]=window.TOWN_MODELS[id].map(str=>new Int16Array(Uint8Array.from(atob(str),c=>c.charCodeAt(0)).buffer));
+ const geo=new T.BufferGeometry(),p=Float32Array.from(coords,x=>x/3500);
+ geo.setAttribute('position',new T.BufferAttribute(p,3));
+ geo.setIndex(new T.BufferAttribute(new Uint16Array(indices.buffer),1));
+ geo.computeVertexNormals();
+ if(id==='face'){
+ const tones=new Float32Array(p.length);
+ for(let i=0;i<p.length;i+=3){
+ const x=Math.abs(p[i]),y=p[i+1],z=p[i+2];
+ let c=[1,1,1];
+ if(z>1.14){
+ if(x<.25&&Math.abs(y-6.59)<.068)c=[.88,.48,.5];
+ if(Math.abs(x-.31)<.2&&Math.abs(y-7.3)<.12)c=[.69,.58,.55];
+ if(Math.abs(x-.32)<.205&&Math.abs(y-7.46+.19*(x-.32))<.036)c=[.22,.18,.15];
+ }
+ tones.set(c,i);
+ }
+ geo.setAttribute('color',new T.BufferAttribute(tones,3));
+ }else{
+ const uv=[];
+ for(let i=0;i<p.length;i+=3)uv.push(p[i]*3+p[i+2]*1.7,p[i+1]*3+p[i+2]*1.4);
+ geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ }
+ return shapes[id]=geo;
+}
+const surfaces={};
+function finish(kind){
+ if(surfaces[kind])return surfaces[kind];
+ const c=document.createElement('canvas');c.width=c.height=256;
+ const a=c.getContext('2d');a.fillStyle='#f4f1e9';a.fillRect(0,0,256,256);
+ if(kind==='wood'||kind==='floor'){
+ for(let y=0;y<256;y+=32){
+ a.fillStyle=y%64?'#b88c65':'#be926e';a.fillRect(0,y,256,32);
+ if(kind==='floor'){
+ a.fillStyle='#664130';a.fillRect(0,y,256,1);a.fillRect((y*3+31)%256,y,1,32);
+ }
+ for(let j=0;j<150;j++){
+ a.fillStyle=j%2?'#50241026':'#ffe4ac35';
+ a.fillRect(rnd()*360-105,y+rnd()*31,6+rnd()*128,.75);
+ }
+ }
+ }else if(kind==='weave'){
+ for(let i=0;i<256;i+=3){a.fillStyle='#684a3455';a.fillRect(i,0,1,256);a.fillRect(0,i,256,1)}
+ }else{
+ for(let i=0;i<9200;i++){
+ a.fillStyle=i%2?'#48372518':'#ffffff4e';a.fillRect(rnd()*256,rnd()*256,1+rnd()*2,1.6);
+ }
+ for(let i=0;i<180;i++){a.fillStyle='#5439210a';a.fillRect(rnd()*256,220+rnd()*36,4,36)}
+ }
+ const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;
+ return surfaces[kind]=new T.MeshStandardMaterial({map:tex,roughness:.83,bumpMap:tex,bumpScale:.016});
+}
+function lounge(world,g,l,x,z,angle){
+ const group=new T.Group();group.position.set(x,.144,z);group.rotation.y=angle;g.add(group);
+ for(const id of ['frame','seat','metal']){
+ const m=id==='metal'?mat(0x9d7843):finish(id==='frame'?'wood':'weave').clone();
+ if(id==='seat')m.color.set(l.style==='kampung'?0x8e5235:0x286059);
+ const chair=new T.Mesh(model(id),m);chair.scale.setScalar(1.21);chair.castShadow=chair.receiveShadow=true;
+ group.add(chair);
+ }
+ world.collideLocal(l,x,z,1.02,1.06);
+}
+function tile(g,w,d,style){let c=document.createElement('canvas');c.width=c.height=128;let a=c.getContext('2d');a.fillStyle='#7d887c';a.fillRect(0,0,128,128);for(let i=0;i<4;i++)for(let j=0;j<4;j++){a.fillStyle=(i+j)%2?'#a9ab93':'#929b8a';a.fillRect(i*32+1,j*32+1,30,30)}let tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(w/2,d/2);let m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshStandardMaterial({map:tex,roughness:.85}));if(['kampung','bungalow','plantation'].includes(style)){
+ m.material=finish('floor').clone();m.material.map=m.material.map.clone();m.material.map.repeat.set(w/3,d/1.7);
+ m.material.color.set(style==='bungalow'?0xb59174:0x976e52);
+ }
+ m.rotation.x=-Math.PI/2;m.position.y=.135;m.receiveShadow=true;g.add(m)}
 class World{
 constructor(canvas,c,settings){this.c=c;this.settings=settings;this.scene=new T.Scene();this.scene.background=new T.Color(0x263c43);this.scene.fog=new T.FogExp2(0x526b76,.017);this.camera=new T.PerspectiveCamera(settings.fov,1,.08,145);this.renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.12;this.renderer.shadowMap.type=T.PCFSoftShadowMap;
 this.colliders=[];this.targets=[];this.npcs=[];this.fans=[];this.lights=[];this.groups=[];this.rain=null;this.time=0;this.player=new T.Vector3(-30,1.65,3);this.yaw=0;this.pitch=0;this.flash=false;this.scene.add(new T.HemisphereLight(0xabc6db,0x737b51,1.65));const moon=new T.DirectionalLight(0x98b9dd,1.25);moon.position.set(-20,30,15);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);Object.assign(moon.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:1,far:100});moon.shadow.bias=-.0008;this.scene.add(moon);this.moon=moon;
@@ -19,7 +89,7 @@ this.makeTerrain();for(const l of c.locations)this.build(l);this.makeRoadProps()
 this.setQuality(settings);this.resize();window.addEventListener('resize',()=>this.resize());}
 worldPoint(l,x,y,z){let f=l.facing||1;return new T.Vector3(l.at[0]+x*f,y,l.at[1]+z*f)}
 collideLocal(l,x,z,w,d){const p=this.worldPoint(l,x,0,z);this.colliders.push({x:p.x,z:p.z,w,d})}
-wall(g,l,c,x,z,w,d,y=1.65,h=3.3){box(g,c,x,y,z,w,h,d);this.collideLocal(l,x,z,w,d)}
+wall(g,l,c,x,z,w,d,y=1.65,h=3.3){box(g,c,x,y,z,w,h,d).userData.finish="plaster";this.collideLocal(l,x,z,w,d)}
 makeTerrain(){
  const g=this.scene;
  this.roads={x:[-270,0,270],z:[-200,0,200]};
@@ -91,7 +161,7 @@ build(l){let g=new T.Group();g.position.set(l.at[0],0,l.at[1]);g.rotation.y=l.fa
 if(l.style==='bus'){let w=l.width,d=l.depth;
  for(let a of [-1,1])for(let b of [-1,1])this.collideLocal(l,a*(w/2-.15),b*(d/2-.15),.15,.15);
  this.collideLocal(l,0,-d/2+.34,w-.8,.48);box(g,0x767b72,0,.04,0,w,.08,d);for(let x of [-w/2+.15,w/2-.15])for(let z of [-d/2+.15,d/2-.15])box(g,0x657a77,x,1.2,z,.15,2.4,.15);box(g,0x43575a,0,2.5,0,w+.5,.18,d+.5);box(g,0x8b8e7b,0,.55,-d/2+.34,w-.8,.13,.48);for(let x of [-w/3,w/3])box(g,0x59665e,x,.28,-d/2+.34,.13,.55,.4);sign(g,'HENTIAN BAS',0,2.31,d/2+.05,4,.45);this.newLight(g,0,2.35,0,0xffce8a,15,8);return}
-let [wall,roofCol,trim]=palette[l.style],w=l.width,d=l.depth,h=3.3,front=d/2;tile(g,w,d);
+let [wall,roofCol,trim]=palette[l.style],w=l.width,d=l.depth,h=3.3,front=d/2;tile(g,w,d,l.style);
 box(g,trim,0,.07,0,w+.5,.12,d+.5);
 this.wall(g,l,wall,0,-d/2,w,.22);this.wall(g,l,wall,-w/2,0,.22,d);this.wall(g,l,wall,w/2,0,.22,d);
 let door=l.style==='mamak'?3.6:2.05, side=(w-door)/2;for(let s of [-1,1]){this.wall(g,l,wall,s*(door/2+side/2),front,side,.24);box(g,trim,s*(door/2+.12),1.1,front+.035,.15,2.2,.22)}
@@ -313,6 +383,8 @@ dress(g,l,w,d,front){
  label('STOR LATEKS',0,2.25,back+.17);
  for(let j=0;j<3;j++)box(g,wood,-4+j*.17,1.59,front+.32+j*.04,3.1,.2,.06).rotation.z=.47-j*.33;
  }else{
+ lounge(this,g,l,-1.85,-1.82,1.08);
+ lounge(this,g,l,1.85,-1.82,-1.08);
  // Bring the seating forward onto the rug. Keep the central approach open.
  for(let k=-1;k<=1;k++){
  box(g,0x897454,k*.89,.62,back+.89,.864,.21,.76);
@@ -348,7 +420,7 @@ dress(g,l,w,d,front){
  }
  }
 }
-table(g,l,x,z,w,d){box(g,0x826d4f,x,.82,z,w,.12,d);for(let sx of [-1,1])for(let sz of [-1,1])box(g,0x50483b,x+sx*(w/2-.13),.39,z+sz*(d/2-.1),.09,.78,.09);this.collideLocal(l,x,z,w,d)}
+table(g,l,x,z,w,d){box(g,0xf5dbbe,x,.82,z,w,.12,d).userData.finish="wood";for(let sx of [-1,1])for(let sz of [-1,1])box(g,0x50483b,x+sx*(w/2-.13),.39,z+sz*(d/2-.1),.09,.78,.09);this.collideLocal(l,x,z,w,d)}
 chair(g,x,z){const l=this.groups.find(a=>a.g===g)?.l;if(l)this.collideLocal(l,x,z,.48,.48);box(g,0xb7a285,x,.48,z,.48,.08,.48);box(g,0xb7a285,x,.80,z-.22,.48,.52,.09);for(let dx of [-.18,.18])for(let dz of [-.18,.18])box(g,0x777564,x+dx,.22,z+dz,.065,.44,.065)}
 makeRoadProps(){
  const g=this.scene;
@@ -511,11 +583,21 @@ addNPC(s){let l=this.c.locations.find(x=>x.id===s.loc),pos=this.worldPoint(l,s.a
  };
  const scarf=s.id==='salmah',long=s.id==='nadia';
 
- form(skin,[[1.46,.047],[1.49,.083],[1.555,.108],[1.64,.112],[1.7,.085],[1.73,0]],1.04,0,.014);
- sphere(g,skin,0,1.42,0,.065,.104,.065);
- form(scarf?cloth:hair,[[1.625,.11],[1.68,.118],[1.73,.089],[1.753,0]],1.08,0,-.003);
- sphere(g,scarf?cloth:hair,0,1.59,-.054,.115,.149,.095);
- if(long)sphere(g,hair,0,1.47,-.103,.134,.22,.082);
+ const sx=s.id==='azlan'?.124:long?.107:.114;
+ const face=new T.Mesh(model('face'),new T.MeshStandardMaterial({color:skin,vertexColors:true,roughness:.77}));
+ face.scale.set(sx,.112,.116);
+ const headRig=new T.Group();headRig.position.y=1.44;g.add(headRig);
+ face.position.set(0,-.663,-.064);headRig.add(face);
+ const eyes=[];
+ for(const side of [-1,1]){
+ const eye=new T.Group();eye.position.set(side*.308*sx,.153,.082);headRig.add(eye);eyes.push(eye);
+ sphere(eye,0xddc9b6,0,0,0,.015,.014,.014);
+ sphere(eye,0x35261f,0,0,.013,.006,.006,.002);
+ }
+ const cap=scarf?cloth:hair;
+ sphere(headRig,cap,0,.222,-.014,sx*.83,.083,.119);
+ sphere(headRig,cap,0,.163,-.059,sx*.81,.114,.069);
+  if(long)sphere(g,hair,0,1.47,-.103,.134,.22,.082);
  if(scarf)form(cloth,[[1.27,.206],[1.39,.174],[1.49,.13],[1.61,.128],[1.7,.108],[1.75,.046],[1.76,0]],.86,0,-.035);
  form(cloth,[[.848,.193],[.97,.172],[1.17,.202],[1.31,.227],[1.365,.182],[1.404,.075]],.675);
  for(let a of [-1,1]){
@@ -528,21 +610,10 @@ addNPC(s){let l=this.c.locations.find(x=>x.id===s.loc),pos=this.worldPoint(l,s.a
  sphere(g,skin,a*.245,.74,.105,.043,.08,.046);
  form(0x303738,[[.105,.074],[.39,.073],[.54,.081],[.855,.097],[.93,.085]],1.1,a*.096);
  sphere(g,0x242323,a*.097,.074,.038,.085,.071,.153);
- sphere(g,0x332823,a*.044,1.593,.118,.015,.007,.006);
- if(!scarf)sphere(g,skin,a*.111,1.559,0,.017,.032,.018);
  }
- sphere(g,skin,0,1.56,.126,.016,.032,.022);
- sphere(g,0x894e44,0,1.516,.116,.031,.005,.006);
  if(s.id==='haris')box(g,0x673437,0,1.167,.139,.044,.344,.013);
  else for(let i=0;i<4;i++)sphere(g,0xd8c9a4,0,1.29-i*.084,.139-i*.007,.008,.008,.007);
- const headRig=new T.Group();headRig.position.y=1.44;g.add(headRig);
- const eyes=[];
- for(let m of [...g.children])if(m!==headRig&&m.position.y>=1.45){
- m.position.y-=1.44;headRig.add(m);
- if(m.position.y>.15&&m.position.y<.17&&m.position.z>.1)eyes.push(m);
- }
  for(let a of [-1,1]){
- box(headRig,hair,a*.044,.174,.12,.048,.009,.012).rotation.z=a*.13;
  box(g,cloth,a*.054,1.363,.109,.088,.092,.028).rotation.z=a*.55;
  }
  if(s.id==='salmah'||s.id==='nadia'){
@@ -550,10 +621,10 @@ addNPC(s){let l=this.c.locations.find(x=>x.id===s.loc),pos=this.worldPoint(l,s.a
  }else{
  cyl(g,0x39322a,0,.891,0,.198,.065,.143);
  box(g,0xb9a772,0,.89,.149,.07,.049,.015);
- if(s.id==='azlan')box(headRig,0x202123,0,.29,0,.25,.12,.23);
+ if(s.id==='azlan')cyl(headRig,0x202123,0,.293,-.004,.105,.112,.131);
  }
  if(s.id==='faiz')box(g,0xe5e0c2,.105,1.19,.123,.069,.099,.017);
- if(s.id==='haris')box(headRig,0x362d26,0,.089,.13,.084,.017,.013);
+ if(s.id==='haris')box(headRig,0x362d26,0,.088,.115,.06,.009,.01);
  this.npcs.push({g,headRig,eyes,home:g.rotation.y,phase:rnd()*6});
 this.targets.push({type:'npc',id:s.id,name:s.name,point:pos.clone().add(new T.Vector3(0,1.28,0)),group:g});this.colliders.push({x:pos.x,z:pos.z,w:.47,d:.47})}
 addReport(){let l=this.c.locations[0],p=this.worldPoint(l,3,.91,0);let g=new T.Group();g.position.copy(p);this.scene.add(g);box(g,0x5e715e,0,.04,0,.53,.08,.37);box(g,0xe0d4b4,0,.085,0,.48,.025,.30);this.targets.push({type:'report',id:'report-desk',name:'Hantar laporan',point:p.clone().add(new T.Vector3(0,.15,0)),group:g})}
@@ -565,13 +636,13 @@ batchStatic(){
  if(!o.isMesh||![boxGeo,sphereGeo,cylGeo,this.leaf].includes(o.geometry)||o.material.emissive.getHex())return;
  for(let q=o;q;q=q.parent)if(excluded.has(q))return;
  const [x,,z]=o.matrixWorld.elements.slice(12);
- let k=[o.geometry.uuid,Math.floor(x/48),Math.floor(z/48)].join('/');
+ let k=[o.userData.finish||'',o.geometry.uuid,Math.floor(x/48),Math.floor(z/48)].join('/');
  if(!groups.has(k))groups.set(k,[]);
  groups.get(k).push(o);
  });
  const material=mat(0xffffff);
  for(const a of groups.values()){
- let im=new T.InstancedMesh(a[0].geometry,material,a.length);
+ let im=new T.InstancedMesh(a[0].geometry,a[0].userData.finish?finish(a[0].userData.finish):material,a.length);
  a.forEach((m,i)=>{im.setMatrixAt(i,m.matrixWorld);im.setColorAt(i,m.material.color);m.removeFromParent()});
  im.castShadow=true;im.receiveShadow=true;im.computeBoundingSphere();this.scene.add(im);
  }
@@ -656,7 +727,7 @@ if(active&&this.driving){
  if(!this.settings.reduced){
  n.headRig.rotation.set(.05*Math.sin(t*1.5),.11*Math.sin(t),.045*Math.cos(t*.67));
  n.headRig.position.y=1.44+.008*Math.sin(t*2.1);
- for(let e of n.eyes)e.visible=t%4>.13;
+ for(let e of n.eyes)e.scale.y=t%4>.13?1:.12;
  }
  }
  

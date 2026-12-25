@@ -20,7 +20,7 @@ THREE.WebGLRenderer=class{constructor(){this.domElement=$('#world');this.shadowM
 global.AudioSystem=class{resume(){} effect(){} pause(){}};
 global.CASE_DATA=require('../cases/case-001.json');
 global.Mystery=require('../src/mystery.js');
-for(const name of ['save','world','controls','ui','main'])require('../src/'+name+'.js');
+for(const name of ['save','models','world','controls','ui','main'])require('../src/'+name+'.js');
 game.start(false);$('#begin').onclick();
 let w=game.world,events=$('#world').events;
 events.pointerdown({pointerType:'touch',pointerId:2,clientX:10,clientY:50});
