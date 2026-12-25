@@ -25,8 +25,8 @@
         -148,
         -13
       ],
-      "width": 12,
-      "depth": 10,
+      "width": 8.8,
+      "depth": 7.6,
       "facing": 1,
       "style": "shop",
       "description": "Nak buat panggilan jauh? Cari kaunter telefon kat deretan kedai lama."
@@ -284,8 +284,8 @@
       "type": "Rekod telefon",
       "loc": "shops",
       "at": [
-        -3,
-        -2
+        -1.5,
+        -1.4
       ],
       "body": "9.05 malam — Razman telefon Faiz dari pejabat ladang. 9.14 malam — dia minta sambungkan ke rumah. Saya dengar dia sebut pasal kunci. Lepas tu bunyi kerusi jatuh. Talian terus putus. — Lam Chin",
       "note": "Dia ada dalam pejabat ladang. Faiz selalu lepak kat Restoran Bintang."

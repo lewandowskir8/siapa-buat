@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.3.0 — Guided investigation
+- Replaced numbered booths and generic shop stock at Lam Chin with a compact telephone counter, pigeonholes and waiting bench. Corrected sign backs and grouped home furnishings.
 
 - Increased touch look speed with separate horizontal and vertical multipliers, faster walking and a shorter joystick throw.
 - Added five automatic destinations, optional travel to entrances, clue-facing assistance, and a suspect-only verdict. Revised the fictional outcome and evidence.
